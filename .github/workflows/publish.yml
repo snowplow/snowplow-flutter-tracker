@@ -5,6 +5,9 @@ on:
     tags:
       - '[0-9]+.[0-9]+.[0-9]+*'
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Run unit tests
@@ -88,6 +91,8 @@ jobs:
   release:
     needs: ["test", "publish_pubdev", "version_check"]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Checkout code
